@@ -1,4 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#195640">
 <title>Japa Mala Tracker</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5% 50px;max-width:1220px;background:#f8f7f1;color:#203e36;font:15px system-ui,sans-serif}
@@ -30,8 +34,225 @@ footer{font-size:13px;color:#596b60}output{display:block;text-align:center;color
 #dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 #dates[hidden],#preview:empty{display:none}
 #preview{background:#f9f4e4;color:#604d22;border-radius:10px;padding:12px;margin:0 0 14px;font-size:14px}
+
+/* Account controls and sign-in */
+[hidden]{display:none!important}
+:root{color-scheme:light;--pine:#154c3e;--leaf:#21624f;--muted:#556f65}
+html{min-width:280px}
+body{padding-bottom:22px;background:#f7f7f0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #89b7a3;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.63;filter:none}
+button,input,select{transition:background .2s,box-shadow .2s,filter .2s}
+input:focus,select:focus{border-color:#427e63}
+.icon{width:19px;height:19px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inline{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+body.signed-out{background:radial-gradient(ellipse at 15% 15%,#f7eddb,transparent 57%),radial-gradient(ellipse at 85% 87%,#e3eee3,transparent 55%),#f6f7f1;max-width:none;padding:20px;min-height:100vh;min-height:100svh;display:grid;place-items:center}
+.login-page{width:min(980px,100%);min-width:0}
+.login-panel{isolation:isolate;display:grid;grid-template-columns:49% 51%;min-height:570px;border-radius:28px;overflow:hidden;background:white;box-shadow:0 28px 88px -22px #24483c37,0 4px 14px #12382209;border:1px solid #29413810}
+.login-image{position:relative;overflow:hidden;background:linear-gradient(168deg,#e8edda,#ffdfad 65%,#f2daab);isolation:isolate;padding:43px 9%}
+.login-image .brand,.brand{display:flex;align-items:center;gap:10px;font:normal 24px Georgia,serif;color:#164938}
+.login-image .brand svg,.brand svg{height:42px;width:42px}
+.login-landscape{position:absolute;bottom:-1px;right:-1px;height:100%;width:101%;z-index:-1}
+.intro{margin-top:56px;font:normal clamp(36px,4.6vw,52px)/1.1 Georgia,serif;letter-spacing:-1.3px;color:#244b3f}
+.intro em{font-weight:normal}
+.login-body{align-self:center;padding:48px clamp(34px,5vw,66px);min-width:0}
+.login-body h1{font-size:39px;line-height:1.15;letter-spacing:-1px;color:#163d33}
+.description{font-weight:400;font-size:15px;color:var(--muted);line-height:1.6}
+.login-body .description{margin:10px 0 28px}
+.login-body label{font-size:14px;margin:0 0 9px}
+.field{position:relative;margin-bottom:20px}
+.field input{width:100%;height:50px;background:#fbfcf9;font-size:16px;padding:0 42px 0 44px;font-weight:400}
+.field>.icon{position:absolute;top:15px;left:15px;pointer-events:none;color:#6a8177}
+.field button{position:absolute;top:4px;right:3px;background:none;color:#527465;width:42px;height:42px;padding:0}
+.field button:hover{background:#e8eee7}
+#toggle-password[aria-pressed=false] .slash{display:none}
+#signin{height:51px;justify-content:center;font-size:16px;gap:12px;border-radius:12px;background:#195640;box-shadow:0 4px 8px #2049381a}
+.text-button{background:none;color:#21624f;width:auto;height:auto;padding:4px 0;font-weight:600;font-size:13px}
+.text-button:hover{text-decoration:underline}
+.password-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#login-note{font-size:14px;line-height:1.5;margin-top:16px;text-align:center;color:var(--muted)}
+#login-note[data-tone=error],#state[data-tone=error]{color:#9b341b}
+#login-note:empty{display:none}
+#retry-start{display:block;margin:4px auto}
+.account-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 21px;border-bottom:1px solid #dce3d9}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#sync-now{min-width:120px;white-space:nowrap}
+#sync-now:disabled svg{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#sync-now:disabled svg{animation:none}*{transition:none!important}}
+#logout{background:#fff;border:1px solid #dce3d9;color:#33594c}
+#state{color:#426e58;font-size:13px;display:flex;align-items:center;gap:7px;line-height:1.4}
+#state:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#48966d}
+#state[data-tone=error]:before{background:#bd4629}
+#state[data-tone=busy]:before{background:#c68f31}
+.session-detail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:13px 0 20px}
+#account-email{color:#64736b;overflow-wrap:anywhere;font-size:13px}
+#migration{margin:0 0 18px;padding:20px 24px;border-radius:18px;background:#edf2e7;border:1px solid #d8e4d5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+#migration h2{font-size:21px;margin-bottom:4px}
+#migration .description{font-size:14px;max-width:530px}
+#migration .small{background:white;color:var(--pine)}
+#migration #import-local{background:#21624f;color:white}
+#entry-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+#entry-heading h2{margin:0}
+#japa-date{width:auto;max-width:100%;font-weight:500;font-size:14px;color:var(--pine);height:40px}
+.stats div{min-width:0;overflow-wrap:anywhere}
+.stats{max-width:100%}
+footer{flex-wrap:wrap}
+#log-table td:last-child{white-space:nowrap}
+@media(max-width:810px){
+ .login-panel{grid-template-columns:43% 57%;min-height:535px}
+ .login-image{padding:33px 7%}
+ .login-image .brand{font-size:21px}
+ .login-body{padding:34px 8%}
+}
+@media(max-width:690px){
+ body.signed-out{padding:16px;align-items:center}
+ .login-page{max-width:460px}
+ .login-panel{grid-template-columns:1fr;min-height:0;border-radius:21px}
+ .login-image{height:clamp(134px,22svh,190px);padding:21px 6%}
+ .login-landscape{height:auto;aspect-ratio:480/570;bottom:-9%}
+ .login-image:after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#f4edd6 8%,#f8e9c8ac 32%,transparent 62%);z-index:-1}
+ .login-image .brand{font-size:22px}.login-image .brand svg{width:34px;height:34px}
+ .intro{display:none}
+ .login-body{padding:26px 7% 32px}
+ .login-body h1{font-size:32px}
+ .login-body .description{margin:7px 0 20px;font-size:14px}
+ .field{margin-bottom:15px}
+ .account-bar{padding:17px 0 14px;gap:12px}
+ .account-bar .brand{font-size:23px}
+ .account-bar .actions{width:100%}
+ .account-bar .actions button{flex:1}
+ .session-detail{flex-direction:column-reverse;align-items:start;gap:6px;margin:10px 0 16px}
+ #migration{padding:18px}
+ #migration .actions{width:100%}
+ #migration .actions button{flex:auto}
+ #japa-date{font-size:16px}
+ #log-section{padding:15px}
+ #log-table{font-size:13px}
+}
+
+#setup-help{display:block;margin:13px auto 0;font-weight:500}
+#setup{max-height:88vh;max-height:88dvh;overflow:auto;line-height:1.55}
+#setup .heading{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#setup h2{margin:0}
+#setup a{color:#1a604b;text-underline-offset:3px}
+#setup ol{padding-left:1.35rem}
+#setup li+li{margin-top:10px}
+#setup summary{cursor:pointer;font-weight:600}
+#setup details{background:#f2f5ee;padding:14px;border-radius:12px}
+#setup textarea{display:block;resize:vertical;width:100%;min-height:180px;font:13px/1.45 monospace;background:#fff;color:#1c3f36;border:1px solid #cddacc;border-radius:9px;padding:10px;margin:12px 0;white-space:pre;overflow:auto}
+#setup .description{font-size:14px;margin-top:12px}
+#copy-result{font-size:13px}
 </style>
-<header><h1><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#23644f" stroke-width="2" stroke-linejoin="round"><path d="M24 39Q1 39 2 19Q18 19 24 39Q30 19 46 19Q47 39 24 39Z" fill="#bed4ba"/><path d="M24 39Q9 28 10 11Q19 14 24 24Q29 14 38 11Q39 28 24 39" fill="#e8efdf"/><path d="M24 39Q8 22 24 4Q40 22 24 39Z" fill="#f7cb79"/></svg>Japa Mala Tracker</h1><input style="max-width:180px" aria-label="Practice date" required type="date" id="japa-date"></header>
+</head>
+<body class="signed-out">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <symbol id="lotus" viewBox="0 0 48 48" fill="none" stroke="#23644f" stroke-width="2" stroke-linejoin="round">
+   <path d="M24 39Q1 39 2 19Q18 19 24 39Q30 19 46 19Q47 39 24 39Z" fill="#bed4ba"/>
+   <path d="M24 39Q9 28 10 11Q19 14 24 24Q29 14 38 11Q39 28 24 39" fill="#e8efdf"/>
+   <path d="M24 39Q8 22 24 4Q40 22 24 39Z" fill="#f7cb79"/>
+  </symbol>
+  <symbol id="sync-icon" viewBox="0 0 24 24">
+   <path d="M20.5 10a8.7 8.7 0 0 0-15.3-3L3 10m0-6v6h6M3.5 14a8.7 8.7 0 0 0 15.3 3l2.2-3m0 6v-6h-6"/>
+  </symbol>
+ </defs>
+</svg>
+<div id="login" class="login-page">
+ <div class="login-panel">
+  <div class="login-image">
+   <div class="brand"><svg aria-hidden="true"><use href="#lotus"/></svg>Japa Mala Tracker</div>
+   <div class="intro">Your daily<br><em>practice.</em></div>
+   <svg class="login-landscape" viewBox="0 0 480 570" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fce3ad"/><stop offset=".42" stop-color="#c1d2b6"/><stop offset="1" stop-color="#689b8b"/>
+     </linearGradient>
+     <path id="pine" d="M0 0l-10 26h5l-11 19h8l-14 22h19v17h6V67h19L8 45h8L5 26h5Z"/>
+    </defs>
+    <circle cx="321" cy="323" r="121" fill="#fff6d2" opacity=".36"/>
+    <circle cx="321" cy="323" r="91" fill="#ffedbc"/>
+    <circle cx="321" cy="323" r="64" fill="#fff9dc"/>
+    <path d="M0 310L67 282 123 317 165 293 212 325 238 320 300 363 371 318 398 332 480 291V430H0" fill="#e6c28c"/>
+    <path d="M0 319L60 336 142 314 208 348 241 347 327 384 404 349 423 351 480 318V430H0" fill="#a9b395"/>
+    <path d="M0 291Q83 318 128 359L190 375 258 402 329 388Q372 361 398 365L480 349V433H0" fill="#7b9e8b"/>
+    <path d="M480 335Q430 382 369 391L332 405 249 411H480" fill="#558276"/>
+    <path fill="url(#water)" d="M0 403H480V570H0Z"/>
+    <g stroke-linecap="round" fill="none">
+     <path d="M289 409h72m-54 9h31m-53 8h57m-21 8h40m-87 10h64m-43 9h31m-40 10h70m-38 14h13m-59 12h51m-9 13h35" stroke="#fff1c6" stroke-width="3"/>
+     <path d="M216 416h43m-120 49h56m58 5h10m-89 26h66m-97 9h47m197-65h42m-60 16h29m-14-40h53" stroke="#f6e6bd" stroke-width="2"/>
+     <path d="M235 259q10-1 16 7 2-8 12-11m-45 26q6 0 10 5 3-6 9-7m52-47q7 0 10 6 4-7 10-8" stroke="#535e4d" stroke-width="2"/>
+    </g>
+    <g fill="#355f54">
+     <use href="#pine" transform="translate(78 331) scale(.91)"/><use href="#pine" transform="translate(52 318) scale(1.1)"/>
+     <use href="#pine" transform="translate(198 374) scale(.46)"/><use href="#pine" transform="translate(215 381) scale(.39)"/>
+     <path d="M0 355Q49 383 98 394L157 392Q187 405 242 412L174 417 211 421 94 427 0 415Z"/>
+     <path d="M97 394h84v5H97zm7-2v-30h6v30h12v-30h6v30h21v-30h6v30h12v-30h6v30zM88 360q31-4 51-28 20 24 51 28l-11 5H99zm21-19q20-9 30-32 10 23 30 32h-15l-15-11-15 11zm29-28v-28h2v28zm2-27 21 6-21 5z"/>
+    </g>
+    <path d="M480 420L426 439 461 444Q396 457 339 472L422 477 390 495H480Z" fill="#4d8071"/>
+    <g fill="#29594d">
+     <use href="#pine" transform="translate(447 386) scale(1.04)"/><use href="#pine" transform="translate(475 338) scale(1.63)"/>
+     <path d="M480 428Q411 475 376 478L411 487 323 512 390 517Q305 536 192 570H480Z"/>
+    </g>
+    <g fill="#17493e">
+     <use href="#pine" transform="translate(14 344) scale(1.72)"/><use href="#pine" transform="translate(49 403) scale(1.29)"/>
+     <use href="#pine" transform="translate(92 449) scale(.87)"/><use href="#pine" transform="translate(115 468) scale(.63)"/>
+     <path d="M0 455Q44 480 83 489L181 528 132 531Q207 539 299 570H0Z"/>
+     <path d="M480 491Q397 512 374 534L346 532 276 570H480Z"/>
+     <use href="#pine" transform="translate(454 419) scale(1.41)"/><use href="#pine" transform="translate(411 467) scale(.81)"/>
+    </g>
+   </svg>
+  </div>
+  <form id="login-form" class="login-body" method="post">
+   <h1>Welcome back</h1>
+   <div class="description">Log in to see your malas on all your devices.</div>
+   <label for="email">Email address</label>
+   <div class="field">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+    <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required autocapitalize="none" spellcheck="false">
+   </div>
+   <div class="password-row"><label for="secret">Password</label><button type="button" id="reset" class="text-button" disabled>Forgot password?</button></div>
+   <div class="field">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg>
+    <input id="secret" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+    <button type="button" id="toggle-password" aria-pressed="false" aria-label="Show password">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+    </button>
+   </div>
+   <button class="inline" id="signin" type="submit" disabled><span>Log in</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+   <div id="login-note" role="status">Connecting to Firebase…</div>
+   <button id="retry-start" class="text-button" type="button" hidden>Try again</button>
+   <button type="button" class="text-button" id="setup-help" aria-haspopup="dialog">Firebase setup</button>
+   <noscript>Enable JavaScript to open your tracker.</noscript>
+  </form>
+ </div>
+</div>
+<div id="account" hidden>
+ <header class="account-bar">
+  <h1 class="brand"><svg aria-hidden="true"><use href="#lotus"/></svg>Japa Mala Tracker</h1>
+  <div class="actions">
+   <button class="small inline" id="sync-now"><svg class="icon" aria-hidden="true"><use href="#sync-icon"/></svg><span>Sync now</span></button>
+   <button class="small inline" id="logout">Sign out</button>
+  </div>
+ </header>
+ <div class="session-detail">
+  <div id="state" role="status" data-tone="busy">Connecting…</div>
+  <button type="button" class="text-button" id="setup-on-error" aria-haspopup="dialog" hidden>Firebase setup</button>
+  <span id="account-email"></span>
+ </div>
+</div>
+<div hidden id="workspace">
+ <section id="migration" hidden>
+  <div>
+   <h2>Bring in your history</h2>
+   <div class="description" id="import-message">Import your previous JSON backup before you add your first mantra.</div>
+  </div>
+  <div class="actions">
+   <button class="small" id="import-local" hidden>Import from browser</button>
+   <button class="small" id="import-file">Import backup</button>
+   <input hidden id="backup-input" type="file" accept=".json,application/json" aria-label="Choose a tracker backup">
+  </div>
+ </section>
 <section class="hero">
 <svg class="scene" viewBox="0 0 800 240" aria-hidden="true">
 <circle cx="510" cy="102" r="91" fill="#fff6ce" opacity=".28"/><circle cx="510" cy="102" r="63" fill="#fff5cb"/>
@@ -48,32 +269,361 @@ footer{font-size:13px;color:#596b60}output{display:block;text-align:center;color
 </svg>
 <div class="overline">Practice overview</div>
 <div class="stats"><div><span id="day">Today</span><strong id="today-malas">0</strong>malas</div><div>Lifetime<strong id="lifetime-malas">0</strong>malas</div></div>
-<button class="small" onclick="showDailyLog()">View daily log &nbsp; →</button></section>
+<button class="small" id="daily">View daily log &nbsp; →</button></section>
 <main>
-<article><h2>Record malas</h2>
-<form onsubmit="event.preventDefault();record()"><div class="mode" role="group" aria-label="Entry period">
-<button type="button" id="single" aria-pressed="true" onclick="setRange(false)">Single day</button>
-<button type="button" id="multiple" aria-pressed="false" onclick="setRange(true)">Date range</button></div>
+<article>
+<div id="entry-heading">
+ <h2>Record malas</h2>
+ <input aria-label="Practice date" title="Date for daily total, daily log and single-day entries" required type="date" id="japa-date">
+</div>
+<form id="record-form"><div class="mode" role="group" aria-label="Entry period">
+<button type="button" id="single" aria-pressed="true">Single day</button>
+<button type="button" id="multiple" aria-pressed="false">Date range</button></div>
 <div id="dates" hidden><label>From<input type="date" id="start" required disabled max="9999-12-31"></label><label>To<input type="date" id="end" required disabled max="9999-12-31"></label></div>
 <label>Mantra<select required id="mantra-select"></select></label>
 <label for="malas-input">Number of malas</label>
-<div class="row" style="margin:-9px 0 20px"><button class="secondary step" type="button" aria-label="Decrease" onclick="count.stepDown();previewRange()">−</button><input required type="number" min="1" value="1" id="malas-input"><button class="secondary step" type="button" aria-label="Increase" onclick="count.stepUp();previewRange()">+</button></div>
+<div class="row" style="margin:-9px 0 20px"><button class="secondary step" type="button" aria-label="Decrease" id="minus">−</button><input required type="number" min="1" value="1" id="malas-input"><button class="secondary step" type="button" aria-label="Increase" id="plus">+</button></div>
 <output id="preview"></output><button id="submit-entry">＋ &nbsp; Add Japa Malas</button><output id="feedback"></output></form></article>
 <article><h2>Manage mantras</h2>
-<form onsubmit="event.preventDefault();createMantra()"><label>New mantra<input required id="add-mantra-input" placeholder="Enter mantra name"></label><button class="secondary">＋ &nbsp; Add mantra</button></form>
-<hr><div class="row"><select aria-label="Mantra to remove" id="remove-mantra-dropdown"></select><button class="small remove" onclick="removeMantra()">Remove</button></div></article>
+<form id="add-form"><label>New mantra<input required id="add-mantra-input" placeholder="Enter mantra name"></label><button class="secondary">＋ &nbsp; Add mantra</button></form>
+<hr><div class="row"><select aria-label="Mantra to remove" id="remove-mantra-dropdown"></select><button class="small remove" id="remove">Remove</button></div></article>
 <article class="wide"><h2>Lifetime malas by mantra</h2><div id="mantra-stats-container"></div></article></main>
-<dialog id="log-section"><button style="float:right" class="small secondary" onclick="this.closest('dialog').close()">Close</button><h2>Daily log</h2><table><thead><tr><th>Mantra</th><th>Malas</th><th>Date</th></tr></thead><tbody id="log-container"></tbody></table></dialog>
-<footer>Stored locally in this browser<button class="small secondary" onclick="backup()">↓ &nbsp; Download backup</button></footer>
-<script>
-// Initialize storage or get existing data
-let japaData = JSON.parse(localStorage.getItem('japaData')) || {};
-let mantraData = JSON.parse(localStorage.getItem('mantraData')) || {};
+<dialog id="log-section"><button style="float:right" class="small secondary" id="close-log">Close</button><h2>Daily log</h2><table><thead><tr><th>Mantra</th><th>Malas</th><th>Date</th></tr></thead><tbody id="log-container"></tbody></table></dialog>
+<footer>
+ <span>Changes save automatically when you’re online.</span>
+ <button class="small secondary" id="backup">↓ &nbsp; Download backup</button>
+</footer>
+</div>
+<dialog id="setup" aria-labelledby="setup-title">
+ <div class="heading">
+  <h2 id="setup-title">Firebase setup</h2>
+  <button type="button" id="close-setup" class="small secondary">Close</button>
+ </div>
+ <div class="description">For the site owner. You only need this page on your website. The Firebase project settings are already included.</div>
+ <ol>
+  <li>Open <a href="https://console.firebase.google.com/project/japa-mala-tracker/overview" target="_blank" rel="noopener noreferrer">japa-mala-tracker in Firebase</a>. In <strong style="font:inherit;font-weight:600;display:inline">Authentication</strong>, enable Email/Password and add your login under Users if needed.</li>
+  <li>Open Firestore Database and create the default database if needed. Start in production mode.</li>
+  <li>In the Rules tab, publish the rules below for a dedicated tracker project. If this project also stores other data, merge the tracker section into your existing rules and review any broader permissions first.</li>
+ </ol>
+ <details open>
+  <summary>Firestore rules</summary>
+  <textarea id="rules" readonly spellcheck="false" aria-label="Firestore security rules">rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /trackers/{uid} {
+   function owner(){return request.auth != null &amp;&amp; request.auth.uid == uid;}
+   function valid(){
+    let d = request.resource.data;
+    return d.keys().hasOnly(['rev','payload']) &amp;&amp; d.rev is int &amp;&amp; d.payload is string &amp;&amp; d.payload.size() &lt;= 950000;
+   }
+   allow get: if owner();
+   allow create: if owner() &amp;&amp; valid() &amp;&amp; request.resource.data.rev == 1;
+   allow update: if owner() &amp;&amp; valid() &amp;&amp; request.resource.data.rev == resource.data.rev + 1;
+  }
+ }
+}</textarea>
+  <div class="actions">
+   <button id="copy-rules" class="small" type="button">Copy rules</button>
+   <span id="copy-result" role="status"></span>
+  </div>
+ </details>
+ <div class="description"><b>Moving your history</b><br>Back up your original tracker first. Upload this page to your HTTPS website and log in. For an empty cloud tracker, choose Import from browser on the original site and device, or Import backup. Check the totals before adding new entries.</div>
+ <div class="description">Use the same account on each device. Online changes save automatically. Sync now checks the latest totals without adding your entries again.</div>
+</dialog>
+<script type="module">
+// One account owns one Firestore document. The original local keys remain read-only.
+const byId = id => document.getElementById(id);
+const statusLine = byId('state');
+const syncButton = byId('sync-now');
+const loginNote = byId('login-note');
+let auth, api, db, fs, ref, unsubscribe;
+let japaData = {}, mantraData = {}, rev = -1;
+let busy = false, session = 0, signingOut = false;
 
-// Helper to save data to localStorage
-function saveData() {
-    localStorage.setItem('japaData', JSON.stringify(japaData));
-    localStorage.setItem('mantraData', JSON.stringify(mantraData));
+function validate({ japaData: j, mantraData: m }) {
+  const map = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (!map(j) || !map(m) ||
+      !Object.entries(m).every(([name, entry]) =>
+        name && !(name in Object.prototype) && map(entry) && Number.isSafeInteger(entry.lifetime)) ||
+      !Object.values(j).every(day => map(day) && Object.entries(day).every(
+        ([name, value]) => Object.hasOwn(m, name) && Number.isSafeInteger(value)))) {
+    throw Error('This file is not a valid Japa Mala Tracker backup.');
+  }
+}
+
+function readLocalTracker() {
+  try {
+    const old = {
+      japaData: JSON.parse(localStorage.getItem('japaData') || '{}'),
+      mantraData: JSON.parse(localStorage.getItem('mantraData') || '{}')
+    };
+    validate(old);
+    return Object.keys(old.mantraData).length ? old : null;
+  } catch { return null; }
+}
+
+function loginMessage(text, tone = '') {
+  loginNote.textContent = text;
+  loginNote.dataset.tone = tone;
+}
+function setStatus(text, tone = '') {
+  statusLine.textContent = text;
+  statusLine.dataset.tone = tone;
+  byId('setup-on-error').hidden = tone !== 'error';
+}
+function confirmed(message = 'Synced') {
+  setStatus(message + ' · ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'}));
+}
+function updateSyncControls(action = '') {
+  busy = Boolean(action);
+  byId('workspace').inert = busy;
+  syncButton.disabled = busy;
+  syncButton.querySelector('span').textContent = action || 'Sync now';
+  byId('logout').disabled = busy;
+}
+function syncError(err) {
+  if (err.code === 'permission-denied') return 'Access denied. Check the Firestore rules for this account.';
+  if (err.code === 'unauthenticated') return 'Session expired. Sign out and log in again.';
+  if (err.code === 'resource-exhausted') return 'Firestore limit reached. Try syncing later.';
+  if (err.code === 'not-found' || err.code === 'failed-precondition') return 'Check that the default Firestore database is active.';
+  if (err.code === 'aborted') return 'Your data changed elsewhere. Sync now and check your totals.';
+  if (!err.code && err instanceof Error && err.message) return err.message;
+  return 'Sync unavailable. Check your internet connection and try again.';
+}
+
+function showTracker() {
+  const selected = selection.value;
+  loadMantras();
+  if (Object.hasOwn(mantraData, selected)) selection.value = selected;
+  refresh();
+  if (byId('log-section').open) updateDailyLog();
+  byId('workspace').hidden = false;
+  byId('migration').hidden = rev !== 0;
+  if (rev === 0) {
+    const local = readLocalTracker();
+    byId('import-local').hidden = !local;
+    byId('import-message').textContent = local
+      ? 'This browser has saved records. Import them once before adding new entries.'
+      : 'Import your previous JSON backup before you add your first mantra.';
+  }
+}
+
+function applySnapshot(snapshot) {
+  // Cache notifications and pending local changes do not confirm a successful sync.
+  if (snapshot.metadata.hasPendingWrites) return false;
+  if (snapshot.metadata.fromCache) {
+    if (!busy) setStatus('Waiting for a server connection…', 'busy');
+    return false;
+  }
+  const data = snapshot.data();
+  if (!data && rev > 0) throw Error('Cloud record missing. Download a backup before continuing.');
+  if (data && (!Number.isSafeInteger(data.rev) || data.rev < 1 || typeof data.payload !== 'string')) {
+    throw Error('Unexpected cloud data. Check your backup before continuing.');
+  }
+  const remoteVersion = data?.rev ?? 0;
+  if (remoteVersion > rev) {
+    const tracker = data ? JSON.parse(data.payload) : {japaData:{}, mantraData:{}};
+    validate(tracker);
+    ({japaData, mantraData} = tracker);
+    rev = remoteVersion;
+    showTracker();
+  }
+  if (!busy) confirmed();
+  return true;
+}
+
+function watchTracker() {
+  if (unsubscribe || !ref) return;
+  const current = session;
+  unsubscribe = fs.onSnapshot(ref, {includeMetadataChanges:true}, snapshot => {
+    if (current !== session) return;
+    try { applySnapshot(snapshot); }
+    catch (err) { setStatus(syncError(err), 'error'); }
+  }, err => {
+    if (current !== session) return;
+    unsubscribe = null;
+    setStatus(syncError(err), 'error');
+  });
+}
+
+async function syncNow() {
+  if (!ref || busy || signingOut) return;
+  const current = session;
+  updateSyncControls('Syncing…');
+  setStatus('Checking Firebase…', 'busy');
+  try {
+    // All edits go through transactions. This reads the latest server copy without
+    // blindly pushing an outdated device snapshot over it.
+    const snapshot = await fs.getDocFromServer(ref);
+    if (current !== session) return;
+    if (!applySnapshot(snapshot)) throw Error('Server confirmation pending. Try again.');
+    watchTracker();
+    confirmed('Sync complete');
+  } catch (err) {
+    if (current === session) setStatus(syncError(err), 'error');
+  } finally {
+    if (current === session) updateSyncControls();
+  }
+}
+
+async function save(next, updated) {
+  if (busy || !ref || rev < 0 || signingOut) return false;
+  const current = session, expected = rev, doc = ref;
+  updateSyncControls('Saving…');
+  setStatus('Saving changes…', 'busy');
+  try {
+    const data = {japaData:next, mantraData:updated};
+    validate(data);
+    const payload = JSON.stringify(data);
+    if (new TextEncoder().encode(payload).length > 950000) {
+      throw Error('The tracker exceeds 950 KB. Download a backup.');
+    }
+    await fs.runTransaction(db, async transaction => {
+      const snapshot = await transaction.get(doc);
+      if (current !== session || (snapshot.data()?.rev ?? 0) !== expected) {
+        throw Error('Another device saved first. Sync now and review your totals before retrying.');
+      }
+      transaction.set(doc, {rev:expected + 1, payload});
+    });
+    if (current !== session) return false;
+    if (rev < expected + 1) {
+      japaData = next;
+      mantraData = updated;
+      rev = expected + 1;
+    }
+    byId('migration').hidden = true;
+    watchTracker();
+    confirmed('Saved to Firebase');
+    return true;
+  } catch (err) {
+    if (current === session) {
+      setStatus('Save unconfirmed. Sync now before retrying.', 'error');
+      alert(syncError(err));
+    }
+    return false;
+  } finally {
+    if (current === session) updateSyncControls();
+  }
+}
+
+async function importHistory(file = null) {
+  if (rev !== 0 || busy) return;
+  const current = session;
+  try {
+    const source = file ? JSON.parse(await file.text()) : readLocalTracker();
+    if (!source) throw Error();
+    validate(source);
+    const {japaData:j, mantraData:m} = source;
+    if (!Object.keys(m).length) throw Error();
+    if (current !== session || rev !== 0 || busy) return;
+    const summary = Object.keys(m).length + ' mantra(s) and ' + Object.keys(j).length + ' date(s)';
+    if (!confirm('Import ' + summary + ' into the empty tracker for ' + auth.currentUser.email +
+                 '? Your original records will stay unchanged.')) return;
+    if (await save(j, m)) {
+      showTracker();
+      confirmed('History imported');
+    }
+  } catch {
+    alert('Please choose a valid JSON backup from your original tracker.');
+  }
+}
+
+function authError(err) {
+  switch (err.code) {
+    case 'auth/invalid-email': return 'Enter a valid email address.';
+    case 'auth/user-disabled': return 'This account is disabled.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found': return 'Check your email and password, then try again.';
+    case 'auth/too-many-requests': return 'Too many attempts. Please wait before trying again.';
+    case 'auth/network-request-failed': return 'Check your internet connection and try again.';
+    case 'auth/operation-not-allowed':
+    case 'auth/configuration-not-found': return 'Enable Email/Password in Firebase Authentication.';
+    default: return 'Could not connect to Firebase. ' + (err.code || 'Please try again.');
+  }
+}
+function loginBusy(value) {
+  byId('signin').disabled = value;
+  byId('reset').disabled = value;
+  byId('signin').querySelector('span').textContent = value ? 'Please wait…' : 'Log in';
+}
+async function loginUser(event) {
+  event.preventDefault();
+  if (!auth || byId('signin').disabled) return;
+  loginBusy(true);
+  loginMessage('Signing in…');
+  try {
+    await api.signInWithEmailAndPassword(auth, byId('email').value.trim(), byId('secret').value);
+    byId('secret').value = '';
+  } catch (err) {
+    loginMessage(authError(err), 'error');
+  } finally { loginBusy(false); }
+}
+async function resetPassword() {
+  if (!auth || !byId('email').reportValidity()) return;
+  loginBusy(true);
+  loginMessage('Requesting password reset…');
+  try {
+    await api.sendPasswordResetEmail(auth, byId('email').value.trim());
+    loginMessage('If this address has an account, check your inbox for a reset link.');
+  } catch (err) {
+    loginMessage(err.code === 'auth/user-not-found'
+      ? 'If this address has an account, check your inbox for a reset link.' : authError(err), 'error');
+  } finally { loginBusy(false); }
+}
+function togglePassword() {
+  const password = byId('secret');
+  const reveal = password.type === 'password';
+  password.type = reveal ? 'text' : 'password';
+  byId('toggle-password').setAttribute('aria-pressed', String(reveal));
+  byId('toggle-password').setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+}
+async function logout() {
+  if (busy || signingOut) return;
+  signingOut = true;
+  byId('workspace').inert = true;
+  try { await api.signOut(auth); }
+  catch (err) { setStatus('Sign out failed. Try again.', 'error'); }
+  finally { signingOut = false; byId('workspace').inert = false; }
+}
+
+function accountChanged(user) {
+  session++;
+  unsubscribe?.();
+  unsubscribe = null;
+  ref = null;
+  rev = -1;
+  japaData = {};
+  mantraData = {};
+  updateSyncControls();
+  byId('workspace').hidden = true;
+  byId('account').hidden = !user;
+  byId('login').hidden = !!user;
+  document.body.classList.toggle('signed-out', !user);
+  byId('account-email').textContent = user?.email || '';
+  if (byId('log-section').open) hideDailyLog();
+  byId('log-container').replaceChildren();
+  byId('add-mantra-input').value = '';
+  byId('secret').value = '';
+  if (byId('secret').type === 'text') togglePassword();
+  picker.value = localDay();
+  count.value = 1;
+  setRange(false);
+  loadMantras();
+  refresh();
+  if (user) {
+    ref = fs.doc(db, 'trackers', user.uid);
+    setStatus('Loading your tracker…', 'busy');
+    watchTracker();
+  } else {
+    byId('email').value = '';
+    loginBusy(false);
+    loginMessage('');
+  }
+}
+function initFailed() {
+  loginMessage('Firebase could not load. Check your connection and open this page over HTTPS.', 'error');
+  byId('retry-start').hidden = false;
 }
 
 // Initialize date picker to today's date
@@ -100,27 +650,25 @@ function loadMantras() {
 }
 
 // Add a new mantra
-function addMantra() {
+async function addMantra() {
     const mantraInput = document.getElementById('add-mantra-input');
     const mantra = mantraInput.value.trim();
     if (mantra && !mantraData[mantra]) {
-        mantraData[mantra] = { lifetime: 0 };
-        saveData();
+        if(!await save(japaData,{...mantraData,[mantra]:{lifetime:0}}))return;
         loadMantras();
     }
     mantraInput.value = '';
 }
 
 // Remove selected mantra
-function removeMantra() {
+async function removeMantra() {
     const mantraDropdown = document.getElementById('remove-mantra-dropdown');
     const mantra = mantraDropdown.value;
     if (mantra && confirm("Remove " + mantra + " and all its recorded malas? This cannot be undone.")) {
-        delete mantraData[mantra];
-        for (let date in japaData) {
-            delete japaData[date][mantra];
-        }
-        saveData();
+        const j=structuredClone(japaData),m={...mantraData};
+        delete m[mantra];
+        for(const day of Object.values(j))delete day[mantra];
+        if(!await save(j,m))return;
         loadMantras();
         updateStats();
         hideDailyLog(); // Hide the daily log after removal
@@ -203,7 +751,7 @@ function updateDailyLog() {
     }
 }
 
-const byId=id=>document.getElementById(id),picker=byId('japa-date'),count=byId('malas-input'),selection=byId('mantra-select'),notice=byId('feedback');
+const picker=byId('japa-date'),count=byId('malas-input'),selection=byId('mantra-select'),notice=byId('feedback');
 function localDay(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function refresh(){
  if(!picker.value)picker.value=localDay();
@@ -211,10 +759,10 @@ function refresh(){
  notice.value='';updateStats()
 }
 picker.onchange=refresh;
-function createMantra(){
+async function createMantra(){
  const name=byId('add-mantra-input').value.trim();
  if(!name||mantraData[name])return alert('Enter a unique mantra name.');
- addMantra();selection.value=name;refresh()
+ await addMantra();if(Object.hasOwn(mantraData,name)){selection.value=name;refresh()}
 }
 const fromDate=byId('start'),toDate=byId('end'),dayMs=86400000;
 let rangeMode=false;
@@ -238,28 +786,20 @@ function previewRange(){
  days+' '+(days===1?'day':'days')+' × '+n+' = '+(days*n).toLocaleString()+' malas to add. Both dates included.';
 }
 for(const field of [fromDate,toDate,selection,count])field.oninput=previewRange;
-function record(){
+async function record(){
  if(!rangeMode&&!picker.reportValidity())return;
  const first=rangeMode?fromDate:picker,days=daysSelected(),n=Number(count.value),name=selection.value,total=n*days;
  if(!name||!mantraData[name]||!Number.isSafeInteger(days)||days<1||!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(total+(mantraData[name].lifetime||0)))return alert('Check the dates and mala count.');
  const period=rangeMode?first.value+' to '+toDate.value:first.value;
+ if(days>60000)return alert('This date range exceeds the tracker storage limit.');
  if(rangeMode&&!confirm('Add '+n+' malas per day for '+name+' from '+period+'? '+days+' day(s), '+total+' malas in total. Existing counts will increase.'))return;
- const old=localStorage.getItem('japaData'),oldMantras=localStorage.getItem('mantraData');
- if(JSON.stringify(JSON.parse(old)||{})!==JSON.stringify(japaData)||JSON.stringify(JSON.parse(oldMantras)||{})!==JSON.stringify(mantraData))return alert('Records changed in another tab. Reload before adding malas.');
  const next={...japaData};
  for(let i=0;i<days;i++){
   const date=rangeMode?new Date(first.valueAsNumber+i*dayMs).toISOString().slice(0,10):first.value;
   next[date]={...next[date],[name]:(next[date]?.[name]||0)+n};
  }
  const updated={...mantraData,[name]:{...mantraData[name],lifetime:(mantraData[name].lifetime||0)+total}};
- try{
-  localStorage.setItem('japaData',JSON.stringify(next));
-  localStorage.setItem('mantraData',JSON.stringify(updated));
- }catch(error){
-  if(old===null)localStorage.removeItem('japaData');else localStorage.setItem('japaData',old);
-  return alert('Could not save. Check browser storage and try a smaller range.');
- }
- japaData=next;mantraData=updated;
+ if(!await save(next,updated))return;
  picker.value=first.value;count.value=1;setRange(false);refresh();
  notice.value='Added '+total+' malas for '+name+' · '+period;
 }
@@ -268,5 +808,89 @@ function backup(){
  a.href=URL.createObjectURL(new Blob([JSON.stringify({japaData,mantraData},null,2)],{type:'application/json'}));
  a.download='japa-backup-'+localDay()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-loadMantras();refresh();
-</script></html>
+
+function openSetup() {
+  byId('copy-result').textContent = '';
+  byId('setup').showModal();
+}
+byId('setup-help').addEventListener('click',openSetup);
+byId('setup-on-error').addEventListener('click',openSetup);
+byId('close-setup').addEventListener('click',()=>byId('setup').close());
+byId('copy-rules').addEventListener('click',async()=>{
+  const rules = byId('rules');
+  const result = byId('copy-result');
+  try {
+    await navigator.clipboard.writeText(rules.value);
+    result.textContent = 'Rules copied.';
+  } catch {
+    rules.focus();
+    rules.select();
+    result.textContent = 'Rules selected. Use Copy on your device.';
+  }
+});
+
+// UI events stay available even if an external Firebase module fails to load.
+byId('login-form').addEventListener('submit',loginUser);
+byId('toggle-password').addEventListener('click',togglePassword);
+byId('reset').addEventListener('click',resetPassword);
+byId('retry-start').addEventListener('click',()=>location.reload());
+byId('logout').addEventListener('click',logout);
+syncButton.addEventListener('click',syncNow);
+byId('import-local').addEventListener('click',()=>importHistory());
+byId('import-file').addEventListener('click',()=>byId('backup-input').click());
+byId('backup-input').addEventListener('change',event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if(file)importHistory(file);
+});
+byId('daily').addEventListener('click',showDailyLog);
+byId('close-log').addEventListener('click',hideDailyLog);
+byId('add-form').addEventListener('submit',event=>{event.preventDefault();createMantra()});
+byId('record-form').addEventListener('submit',event=>{event.preventDefault();record()});
+byId('remove').addEventListener('click',removeMantra);
+byId('single').addEventListener('click',()=>setRange(false));
+byId('multiple').addEventListener('click',()=>setRange(true));
+byId('minus').addEventListener('click',()=>{count.stepDown();previewRange()});
+byId('plus').addEventListener('click',()=>{count.stepUp();previewRange()});
+byId('backup').addEventListener('click',backup);
+window.addEventListener('offline',()=>{if(ref)setStatus('Offline. Reconnect before saving.', 'error')});
+window.addEventListener('online',()=>{if(ref&&!busy)syncNow()});
+
+// Firebase web configuration for the Japa Mala Tracker project.
+const firebaseConfig = {
+  apiKey: "AIzaSyBeY4RE7BAfnm8vcPt4UFKNLBxM1_aX3zE",
+  authDomain: "japa-mala-tracker.firebaseapp.com",
+  projectId: "japa-mala-tracker",
+  storageBucket: "japa-mala-tracker.firebasestorage.app",
+  messagingSenderId: "209915260350",
+  appId: "1:209915260350:web:c9b7d6ecd7e65a31b89def",
+  measurementId: "G-06GY9NYYND"
+};
+
+async function startFirebase() {
+  try {
+    const [{ initializeApp }, authSDK, firestoreSDK] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")
+    ]);
+    const app = initializeApp(firebaseConfig);
+    api = authSDK;
+    fs = firestoreSDK;
+    auth = api.getAuth(app);
+    db = fs.getFirestore(app);
+
+    // A browser or content blocker may disable Analytics. The tracker still works.
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js")
+      .then(async ({getAnalytics, isSupported}) => {
+        if (await isSupported()) getAnalytics(app);
+      }).catch(()=>{});
+
+    await api.setPersistence(auth,api.browserSessionPersistence);
+    api.onAuthStateChanged(auth,accountChanged,initFailed);
+  } catch { initFailed(); }
+}
+startFirebase();
+</script>
+</body>
+</html>
